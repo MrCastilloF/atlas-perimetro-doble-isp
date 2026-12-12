@@ -54,6 +54,13 @@ pegarlo al final de `assets/styles.css`. La copia de referencia se mantiene fuer
 
 ## Comprobado en la publicación
 
-- 3 zonas · 10 nodos · 9 enlaces · 2 líneas de BOM · 2 riesgos y 2 planes.
+- 3 zonas · 10 nodos · 9 enlaces · 3 líneas de BOM · 2 riesgos y 2 planes.
 - Sin peticiones externas, sin errores de consola, sin desbordamiento a 1440 px y a 500 px.
 - Selección de equipo con ficha, filtros por capa, tabla del BOM y diálogo de remediación en marcha.
+
+## Trazabilidad de la versión 2.0
+
+Esta versión toma los entregables vigentes del expediente (BOM v3, análisis de servicios v2, documento
+técnico v3 y topología v2). Lo que cambió respecto de la 1.0 está en `CHANGELOG.md`; los archivos de origen
+no se publican y aquí solo se citan por su tipo y vigencia.
+

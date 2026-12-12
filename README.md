@@ -1,6 +1,6 @@
 # Perímetro · Red y seguridad Fortinet · Sede principal · doble ISP con SD-WAN
 
-Demo estática de una topología de red y ciberseguridad Fortinet: **3 zonas, 10 nodos y 9 enlaces**, con 2 riesgos declarados, más el BOM del proyecto (2 líneas). El mapa es interactivo: cada equipo se abre en un panel con su función, su ficha y sus conexiones; cada enlace indica qué transporta.
+Demo estática de una topología de red y ciberseguridad Fortinet: **3 zonas, 10 nodos y 9 enlaces**, con 2 riesgos declarados, más el BOM del proyecto (3 líneas). El mapa es interactivo: cada equipo se abre en un panel con su función, su ficha y sus conexiones; cada enlace indica qué transporta.
 
 Sin backend, sin dependencias externas y sin paso de compilación: HTML, CSS y JavaScript servidos tal cual desde GitHub Pages.
 
@@ -15,16 +15,17 @@ Sin backend, sin dependencias externas y sin paso de compilación: HTML, CSS y J
 | Portada | Cifras del proyecto calculadas desde los datos: zonas, nodos, enlaces, líneas de BOM, unidades y riesgos |
 | Mapa interactivo | Zonas con su color, nodos con icono, enlaces animados y filtros por capa |
 | Leyenda | Colores de zona y tipos de enlace, más la marca de riesgo |
-| BOM | Las 2 líneas con SKU, descripción y cantidad, filtrables por tipo. Sin precios |
+| BOM | Las 3 líneas con SKU, descripción y cantidad, filtrables por tipo. Sin precios |
 | Riesgos | 2 riesgos declarados; al pulsarlos se abre el equipo relacionado en el mapa |
 | Acerca de | Propósito, alcance, fuentes y límites de la demo |
 | Versión móvil | El mapa se sustituye por una lista por zonas; el panel aparece al seleccionar un equipo |
 
 ## Fuentes
 
-1. **BOM de la propuesta — 2 líneas: equipo y suscripción de tres años, con SKU y cantidad (sin precios).**
-2. **Diagrama de la sede — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto.**
-3. **Propuesta técnica del anexo — especificaciones del FortiGate 90G y alcance del bundle Enterprise Protection.**
+1. **BOM vigente (v3) — tres hojas por vigencia: equipo FG-90G, bundles con UTP y Enterprise, y licencias ATP, UTP y Enterprise por línea. Sin precios en este mapa.**
+2. **Análisis de servicios (v2) — alcance y dimensión en horas de la implementación: 63 h con soporte opcional y 53 h sin él.**
+3. **Documento técnico (v3) — especificaciones del FortiGate 90G, comparación ATP/UTP/Enterprise, alcance de implementación y exclusiones.**
+4. **Topología de la sede (v2) — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto.**
 
 > **Trazabilidad:** el mapa se dibuja desde `datos/proyecto.json`; `assets/data.js` es su traducción a JavaScript y no se edita a mano. Los documentos de origen (BOM, diagrama, análisis) no se publican en este repositorio si contienen información del cliente.
 
@@ -96,4 +97,4 @@ La página se comprobó antes de publicarse: sin peticiones externas, sin errore
 
 ---
 
-Generado con el skill **atlas-mapa-vivo-2d** · escenario Sede principal · doble ISP con SD-WAN · v1.0 · 2026-12-11
+Generado con el skill **atlas-mapa-vivo-2d** · escenario Sede principal · doble ISP con SD-WAN · v2.0 · 2026-12-11

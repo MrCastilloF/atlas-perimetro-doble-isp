@@ -4,11 +4,12 @@
    datos/proyecto.json: no se edita a mano; se cambia la especificación y se
    vuelve a ejecutar scripts/iniciar.mjs.
 
-   Escenario: Sede principal · doble ISP con SD-WAN · v1.0 · 2026-12-11
+   Escenario: Sede principal · doble ISP con SD-WAN · v2.0 · 2026-12-11
    Fuentes:
-     · BOM de la propuesta — 2 líneas: equipo y suscripción de tres años, con SKU y cantidad (sin precios).
-     · Diagrama de la sede — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto.
-     · Propuesta técnica del anexo — especificaciones del FortiGate 90G y alcance del bundle Enterprise Protection.
+     · BOM vigente (v3) — tres hojas por vigencia: equipo FG-90G, bundles con UTP y Enterprise, y licencias ATP, UTP y Enterprise por línea. Sin precios en este mapa.
+     · Análisis de servicios (v2) — alcance y dimensión en horas de la implementación: 63 h con soporte opcional y 53 h sin él.
+     · Documento técnico (v3) — especificaciones del FortiGate 90G, comparación ATP/UTP/Enterprise, alcance de implementación y exclusiones.
+     · Topología de la sede (v2) — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto.
    ========================================================================== */
 
 const META = {
@@ -16,11 +17,11 @@ const META = {
   lema: "Mapa vivo de red y seguridad",
   escenario: "Sede principal · doble ISP con SD-WAN",
   fabricante: "Fortinet",
-  version: "1.0",
+  version: "2.0",
   fecha: "2026-12-11",
   repo: "https://github.com/MrCastilloF/atlas-perimetro-doble-isp",
   autor: "MrCastilloF",
-  descripcion: "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, cuatro segmentos VLAN, BOM sin precios y dos riesgos declarados. Documento estático, sin backend.",
+  descripcion: "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, licenciamiento ATP/UTP/Enterprise en uno, tres o cinco años, alcance de implementación sin precios y dos riesgos declarados. Versión 2.0, documento estático sin backend.",
   licencia: "MIT"
 };
 
@@ -107,8 +108,9 @@ const NODOS = [
     nombre: "FortiGuard Labs",
     rol: "Firmas y veredictos",
     ficha: [
-      ["Aporta", "IPS · antivirus y sandbox · URL/DNS"],
-      ["Bundle", "Enterprise Protection"],
+      ["Bundles", "UTP y Enterprise Protection"],
+      ["Agrega UTP", "URL/DNS/video · antispam · anti-botnet y C2"],
+      ["Agrega Enterprise", "DLP · malware con IA · IoT · Security Rating · Shadow AI"],
       ["Consumo", "Suscripción por años"]
     ]
   },
@@ -126,7 +128,9 @@ const NODOS = [
       ["Interfaces WAN", "2 × 10GE RJ45 / SFP+ compartidos"],
       ["IPS", "4,5 Gbps · tráfico empresarial"],
       ["NGFW", "2,5 Gbps · tráfico empresarial"],
-      ["Suscripción", "Enterprise Protection 3 años"],
+      ["Licenciamiento", "ATP · UTP · Enterprise, 1/3/5 años"],
+      ["Recomendado", "Enterprise Protection 3 años"],
+      ["FortiGate 80F", "Fuera de la oferta: fin de ciclo comercial"],
       ["Alta disponibilidad", "No incluida — ver R1"]
     ],
     riesgo: "R1"
@@ -273,7 +277,7 @@ const RIESGOS = [
   {
     id: "R1",
     titulo: "Equipo único, sin alta disponibilidad",
-    texto: "Un solo FortiGate es punto único de falla. El alcance no incluye HA; si se requiere continuidad ante falla del equipo, debe cotizarse un segundo FortiGate y su clúster.",
+    texto: "Un solo FortiGate es punto único de falla. El alcance no incluye HA; si se requiere continuidad ante falla del equipo, debe cotizarse un segundo FortiGate y su clúster. La exclusión consta en el documento técnico vigente.",
     nodos: ["fw"]
   },
   {
@@ -297,7 +301,15 @@ const BOM = [
     n: 2,
     equipo: "Enterprise Protection 3 años · FortiGate 90G",
     sku: "FC-10-0090G-809-02-36",
-    desc: "IPS, DLP, AMP, antispam, malware con IA, control de aplicaciones, filtrado URL/DNS/video, FortiConverter, IoT Security, Security Rating y FortiCare Premium",
+    desc: "IPS, DLP, AMP, antispam, malware con IA, control de aplicaciones, filtrado URL/DNS/video, FortiConverter, IoT Security, Security Rating, Shadow AI y FortiCare Premium",
+    cant: 1,
+    tipo: "servicio"
+  },
+  {
+    n: 3,
+    equipo: "Servicios de implementación",
+    sku: "No aplica",
+    desc: "Levantamiento y diseño, registro y activación, instalación física, SD-WAN de doble ISP, perfiles de seguridad, migración, pruebas, documentación y transferencia; 63 h con la bolsa de soporte opcional y 53 h sin ella",
     cant: 1,
     tipo: "servicio"
   }
@@ -335,14 +347,14 @@ const REMEDIACION = [
   {
     id: "R1",
     titulo: "Equipo único, sin alta disponibilidad",
-    causa: "El diseño contempla un FortiGate y ninguna unidad en espera: la falla del equipo deja la sede sin perímetro, sin SD-WAN y sin salida.",
+    causa: "El diseño contempla un FortiGate y ninguna unidad en espera: la falla del equipo deja la sede sin perímetro, sin SD-WAN y sin salida. La alta disponibilidad figura entre las exclusiones del documento vigente.",
     impacto: "Alto",
     prioridad: "Alta",
-    accion: "Cotizar un segundo FortiGate 90G con su suscripción, configurarlo como par en alta disponibilidad (activo-pasivo) y conectar ambos equipos a los dos ISP y al switch LAN.",
+    accion: "Cotizar un segundo FortiGate 90G con su licenciamiento, configurarlo como par en alta disponibilidad (activo-pasivo) y conectarlo a los dos ISP y al switch LAN.",
     solucion: "Un clúster de dos equipos sincroniza sesiones y configuración: si el activo falla, el pasivo toma el tráfico con las mismas políticas y la misma zona SD-WAN.",
     elementos: [
       "Segundo FortiGate 90G (FG-90G)",
-      "Suscripción Enterprise Protection para el segundo equipo, por confirmar vigencia",
+      "Licenciamiento del segundo equipo: por confirmar (ATP, UTP o Enterprise, 1/3/5 años)",
       "Cables de sincronización y puertos dedicados de HA",
       "Prueba de conmutación documentada"
     ],

@@ -4,11 +4,11 @@
     "lema": "Mapa vivo de red y seguridad",
     "escenario": "Sede principal · doble ISP con SD-WAN",
     "fabricante": "Fortinet",
-    "version": "1.0",
+    "version": "2.0",
     "fecha": "2026-12-11",
     "repo": "https://github.com/MrCastilloF/atlas-perimetro-doble-isp",
     "autor": "MrCastilloF",
-    "descripcion": "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, cuatro segmentos VLAN, BOM sin precios y dos riesgos declarados. Documento estático, sin backend.",
+    "descripcion": "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, licenciamiento ATP/UTP/Enterprise en uno, tres o cinco años, alcance de implementación sin precios y dos riesgos declarados. Versión 2.0, documento estático sin backend.",
     "licencia": "MIT"
   },
   "vistas": {
@@ -159,12 +159,16 @@
       "rol": "Firmas y veredictos",
       "ficha": [
         [
-          "Aporta",
-          "IPS · antivirus y sandbox · URL/DNS"
+          "Bundles",
+          "UTP y Enterprise Protection"
         ],
         [
-          "Bundle",
-          "Enterprise Protection"
+          "Agrega UTP",
+          "URL/DNS/video · antispam · anti-botnet y C2"
+        ],
+        [
+          "Agrega Enterprise",
+          "DLP · malware con IA · IoT · Security Rating · Shadow AI"
         ],
         [
           "Consumo",
@@ -202,8 +206,16 @@
           "2,5 Gbps · tráfico empresarial"
         ],
         [
-          "Suscripción",
+          "Licenciamiento",
+          "ATP · UTP · Enterprise, 1/3/5 años"
+        ],
+        [
+          "Recomendado",
           "Enterprise Protection 3 años"
+        ],
+        [
+          "FortiGate 80F",
+          "Fuera de la oferta: fin de ciclo comercial"
         ],
         [
           "Alta disponibilidad",
@@ -385,7 +397,7 @@
     {
       "id": "R1",
       "titulo": "Equipo único, sin alta disponibilidad",
-      "texto": "Un solo FortiGate es punto único de falla. El alcance no incluye HA; si se requiere continuidad ante falla del equipo, debe cotizarse un segundo FortiGate y su clúster.",
+      "texto": "Un solo FortiGate es punto único de falla. El alcance no incluye HA; si se requiere continuidad ante falla del equipo, debe cotizarse un segundo FortiGate y su clúster. La exclusión consta en el documento técnico vigente.",
       "nodos": [
         "fw"
       ]
@@ -403,14 +415,14 @@
     {
       "id": "R1",
       "titulo": "Equipo único, sin alta disponibilidad",
-      "causa": "El diseño contempla un FortiGate y ninguna unidad en espera: la falla del equipo deja la sede sin perímetro, sin SD-WAN y sin salida.",
+      "causa": "El diseño contempla un FortiGate y ninguna unidad en espera: la falla del equipo deja la sede sin perímetro, sin SD-WAN y sin salida. La alta disponibilidad figura entre las exclusiones del documento vigente.",
       "impacto": "Alto",
       "prioridad": "Alta",
-      "accion": "Cotizar un segundo FortiGate 90G con su suscripción, configurarlo como par en alta disponibilidad (activo-pasivo) y conectar ambos equipos a los dos ISP y al switch LAN.",
+      "accion": "Cotizar un segundo FortiGate 90G con su licenciamiento, configurarlo como par en alta disponibilidad (activo-pasivo) y conectarlo a los dos ISP y al switch LAN.",
       "solucion": "Un clúster de dos equipos sincroniza sesiones y configuración: si el activo falla, el pasivo toma el tráfico con las mismas políticas y la misma zona SD-WAN.",
       "elementos": [
         "Segundo FortiGate 90G (FG-90G)",
-        "Suscripción Enterprise Protection para el segundo equipo, por confirmar vigencia",
+        "Licenciamiento del segundo equipo: por confirmar (ATP, UTP o Enterprise, 1/3/5 años)",
         "Cables de sincronización y puertos dedicados de HA",
         "Prueba de conmutación documentada"
       ],
@@ -454,31 +466,44 @@
       "n": 2,
       "equipo": "Enterprise Protection 3 años · FortiGate 90G",
       "sku": "FC-10-0090G-809-02-36",
-      "desc": "IPS, DLP, AMP, antispam, malware con IA, control de aplicaciones, filtrado URL/DNS/video, FortiConverter, IoT Security, Security Rating y FortiCare Premium",
+      "desc": "IPS, DLP, AMP, antispam, malware con IA, control de aplicaciones, filtrado URL/DNS/video, FortiConverter, IoT Security, Security Rating, Shadow AI y FortiCare Premium",
+      "cant": 1,
+      "tipo": "servicio"
+    },
+    {
+      "n": 3,
+      "equipo": "Servicios de implementación",
+      "sku": "No aplica",
+      "desc": "Levantamiento y diseño, registro y activación, instalación física, SD-WAN de doble ISP, perfiles de seguridad, migración, pruebas, documentación y transferencia; 63 h con la bolsa de soporte opcional y 53 h sin ella",
       "cant": 1,
       "tipo": "servicio"
     }
   ],
   "fuentes": [
-    "BOM de la propuesta — 2 líneas: equipo y suscripción de tres años, con SKU y cantidad (sin precios).",
-    "Diagrama de la sede — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto.",
-    "Propuesta técnica del anexo — especificaciones del FortiGate 90G y alcance del bundle Enterprise Protection."
+    "BOM vigente (v3) — tres hojas por vigencia: equipo FG-90G, bundles con UTP y Enterprise, y licencias ATP, UTP y Enterprise por línea. Sin precios en este mapa.",
+    "Análisis de servicios (v2) — alcance y dimensión en horas de la implementación: 63 h con soporte opcional y 53 h sin él.",
+    "Documento técnico (v3) — especificaciones del FortiGate 90G, comparación ATP/UTP/Enterprise, alcance de implementación y exclusiones.",
+    "Topología de la sede (v2) — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto."
   ],
   "alcance": [
-    "Solo producto y arquitectura: sin precios, sin SLAs y sin condiciones comerciales.",
+    "Solo producto y arquitectura: sin precios, sin descuentos, sin SLAs y sin condiciones comerciales.",
     "Sin datos del cliente, de contacto ni direcciones IP; los anchos de banda de los ISP no fueron suministrados.",
+    "El FortiGate 80F no forma parte de la oferta: la serie F está en fin de ciclo y la serie G la reemplaza.",
+    "El licenciamiento puede ser ATP, UTP o Enterprise Protection, en uno, tres o cinco años; no modifica la topología y aquí se detalla la recomendación de tres años.",
+    "El equipo puede comprarse solo, con licencia aparte o como bundle con FortiCare y Fortiguard; las alternativas del BOM v3 no se suman entre sí.",
+    "Quedan fuera de alcance: segundo FortiGate y HA, configuración de servidores y aplicaciones, cableado y óptica, administración permanente, monitoreo 24x7 y SLAs.",
     "Inventario de usuarios, servidores y AP no confirmado: se publica como «por confirmar».",
     "Las VLAN 10, 20, 30 y 40 son una propuesta sujeta a validación."
   ],
   "textos": {
     "titulo_h1": "Dos salidas a Internet,",
     "titulo_grad": "un solo perímetro",
-    "hero_lead": "El tráfico de la sede elige la mejor ruta sin perder el control ni la visibilidad: dos proveedores en una zona SD-WAN, cuatro segmentos en la LAN y un FortiGate 90G que inspecciona antes de enrutar. Abre cualquier equipo para ver su ficha y sus conexiones.",
+    "hero_lead": "El tráfico de la sede elige la mejor ruta sin perder el control ni la visibilidad: dos proveedores en una zona SD-WAN, cuatro segmentos en la LAN y un FortiGate 90G que inspecciona antes de enrutar. Licenciamiento ATP, UTP o Enterprise Protection en uno, tres o cinco años, y la implementación descrita sin valores. Abre cualquier equipo para ver su ficha y sus conexiones.",
     "mapa_titulo": "De los proveedores al segmento de invitados",
     "mapa_lead": "Filtra por zona, activa los flujos o pulsa un equipo para ver su detalle. La etiqueta R marca los riesgos declarados en el alcance.",
-    "bom_lead": "El equipo y la suscripción de tres años del alcance, con su SKU y su cantidad. Sin precios ni condiciones comerciales.",
+    "bom_lead": "El equipo, la licencia recomendada de tres años y el alcance de implementación. El licenciamiento también puede tomarse solo o como bundle con el equipo; las alternativas no se suman y sus valores no se publican aquí.",
     "riesgos_lead": "No son fallas de configuración: son decisiones de alcance que el documento declara. Cada una tiene un plan con su acción, sus elementos y su criterio de prueba.",
-    "rem_contexto_html": "<p>El BOM cubre <b>un FortiGate 90G y su suscripción de tres años</b>; la topología declara dos huecos de alcance: no hay <b>alta disponibilidad</b> y <b>invitados e IoT comparten la LAN</b>. Esta demo no cotiza ni configura equipos: muestra qué falta y cómo se cierra.</p>"
+    "rem_contexto_html": "<p>El BOM cubre <b>un FortiGate 90G, su licenciamiento y la implementación</b>; la topología declara dos huecos de alcance: no hay <b>alta disponibilidad</b> y <b>invitados e IoT comparten la LAN</b>. Esta demo no cotiza ni configura equipos: muestra qué falta y cómo se cierra.</p>"
   },
   "iconosPropios": {},
   "filtros": [
