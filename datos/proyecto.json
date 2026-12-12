@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "marca": "Perímetro",
+    "lema": "Mapa vivo de red y seguridad",
+    "escenario": "Sede principal · doble ISP con SD-WAN",
+    "fabricante": "Fortinet",
+    "version": "1.0",
+    "fecha": "2026-12-11",
+    "repo": "https://github.com/MrCastilloF/atlas-perimetro-doble-isp",
+    "autor": "MrCastilloF",
+    "descripcion": "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, cuatro segmentos VLAN, BOM sin precios y dos riesgos declarados. Documento estático, sin backend.",
+    "licencia": "MIT"
+  },
+  "vistas": {
+    "ancho": 1280,
+    "columnas": 4,
+    "disposicion": "auto",
+    "viewBox": "0 0 1280 716"
+  },
+  "zonas": [
+    {
+      "id": "zn_int",
+      "nombre": "Internet y servicios FortiGuard",
+      "corto": "Internet",
+      "color": "#2563d8",
+      "x": 40,
+      "y": 36,
+      "w": 1200,
+      "h": 168
+    },
+    {
+      "id": "zn_per",
+      "nombre": "Perímetro de seguridad",
+      "corto": "Perímetro",
+      "color": "#b4501c",
+      "x": 40,
+      "y": 228,
+      "w": 1200,
+      "h": 168
+    },
+    {
+      "id": "zn_lan",
+      "nombre": "LAN interna y segmentos",
+      "corto": "LAN",
+      "color": "#0b7d70",
+      "x": 40,
+      "y": 420,
+      "w": 1200,
+      "h": 264
+    }
+  ],
+  "tiposEnlace": {
+    "wan": {
+      "nombre": "WAN / ISP",
+      "color": "#b4501c"
+    },
+    "internet": {
+      "nombre": "Salida a Internet",
+      "color": "#2563d8"
+    },
+    "trunk": {
+      "nombre": "Troncal / agregación",
+      "color": "#7a55d6"
+    },
+    "nube": {
+      "nombre": "Servicio en nube",
+      "color": "#0f8fc0"
+    },
+    "lan": {
+      "nombre": "Acceso / VLAN",
+      "color": "#0b7d70"
+    }
+  },
+  "nodos": [
+    {
+      "id": "isp1",
+      "zona": "zn_int",
+      "icono": "router",
+      "x": 286,
+      "y": 140,
+      "nombre": "ISP 1",
+      "rol": "Enlace principal por WAN1",
+      "ficha": [
+        [
+          "Puerto",
+          "WAN1"
+        ],
+        [
+          "Papel",
+          "Enlace principal"
+        ],
+        [
+          "Gateway",
+          "Por confirmar"
+        ],
+        [
+          "Ancho de banda",
+          "No suministrado"
+        ]
+      ]
+    },
+    {
+      "id": "isp2",
+      "zona": "zn_int",
+      "icono": "router",
+      "x": 522,
+      "y": 140,
+      "nombre": "ISP 2",
+      "rol": "Respaldo por WAN2",
+      "ficha": [
+        [
+          "Puerto",
+          "WAN2"
+        ],
+        [
+          "Papel",
+          "Enlace de respaldo"
+        ],
+        [
+          "Gateway",
+          "Por confirmar"
+        ],
+        [
+          "Ancho de banda",
+          "No suministrado"
+        ]
+      ]
+    },
+    {
+      "id": "internet",
+      "zona": "zn_int",
+      "icono": "globo",
+      "x": 758,
+      "y": 140,
+      "nombre": "Internet",
+      "rol": "Salida a servicios públicos",
+      "ficha": [
+        [
+          "Rol",
+          "Red pública"
+        ],
+        [
+          "Servicios publicados",
+          "No informados"
+        ],
+        [
+          "Salida",
+          "NAT en el perímetro"
+        ]
+      ]
+    },
+    {
+      "id": "fortiguard",
+      "zona": "zn_int",
+      "icono": "nube",
+      "x": 994,
+      "y": 140,
+      "nombre": "FortiGuard Labs",
+      "rol": "Firmas y veredictos",
+      "ficha": [
+        [
+          "Aporta",
+          "IPS · antivirus y sandbox · URL/DNS"
+        ],
+        [
+          "Bundle",
+          "Enterprise Protection"
+        ],
+        [
+          "Consumo",
+          "Suscripción por años"
+        ]
+      ]
+    },
+    {
+      "id": "fw",
+      "zona": "zn_per",
+      "icono": "escudo",
+      "x": 640,
+      "y": 332,
+      "nombre": "FortiGate 90G",
+      "rol": "SD-WAN, política, IPS",
+      "ficha": [
+        [
+          "Plataforma",
+          "FortiGate 90G (FG-90G)"
+        ],
+        [
+          "Interfaces LAN",
+          "8 × GE RJ45"
+        ],
+        [
+          "Interfaces WAN",
+          "2 × 10GE RJ45 / SFP+ compartidos"
+        ],
+        [
+          "IPS",
+          "4,5 Gbps · tráfico empresarial"
+        ],
+        [
+          "NGFW",
+          "2,5 Gbps · tráfico empresarial"
+        ],
+        [
+          "Suscripción",
+          "Enterprise Protection 3 años"
+        ],
+        [
+          "Alta disponibilidad",
+          "No incluida — ver R1"
+        ]
+      ],
+      "riesgo": "R1"
+    },
+    {
+      "id": "sw",
+      "zona": "zn_lan",
+      "icono": "switch",
+      "x": 286,
+      "y": 524,
+      "nombre": "Switch LAN L2/L3",
+      "rol": "Núcleo de acceso de 4 VLAN",
+      "ficha": [
+        [
+          "Capa",
+          "L2 / L3"
+        ],
+        [
+          "VLAN",
+          "10 · 20 · 30 · 40"
+        ],
+        [
+          "Marca y modelo",
+          "Por confirmar"
+        ],
+        [
+          "Enlace al perímetro",
+          "Troncal 1G"
+        ]
+      ]
+    },
+    {
+      "id": "usuarios",
+      "zona": "zn_lan",
+      "icono": "usuarios",
+      "x": 522,
+      "y": 524,
+      "nombre": "Usuarios",
+      "rol": "Puestos de la VLAN 10",
+      "ficha": [
+        [
+          "Segmento",
+          "VLAN 10"
+        ],
+        [
+          "Cantidad",
+          "No suministrada"
+        ]
+      ]
+    },
+    {
+      "id": "servidores",
+      "zona": "zn_lan",
+      "icono": "servidor",
+      "x": 758,
+      "y": 524,
+      "nombre": "Servidores",
+      "rol": "Aplicaciones internas",
+      "ficha": [
+        [
+          "Segmento",
+          "VLAN 20"
+        ],
+        [
+          "Inventario",
+          "No suministrado"
+        ]
+      ]
+    },
+    {
+      "id": "wifi",
+      "zona": "zn_lan",
+      "icono": "ap",
+      "x": 994,
+      "y": 524,
+      "nombre": "Wi-Fi / APs",
+      "rol": "SSID corporativo",
+      "ficha": [
+        [
+          "Segmento",
+          "VLAN 30"
+        ],
+        [
+          "SSID",
+          "Corporativo"
+        ],
+        [
+          "Modelo de AP",
+          "Por confirmar"
+        ]
+      ]
+    },
+    {
+      "id": "iot",
+      "zona": "zn_lan",
+      "icono": "equipo",
+      "x": 640,
+      "y": 620,
+      "nombre": "Invitados / IoT",
+      "rol": "Invitados e IoT",
+      "ficha": [
+        [
+          "Segmento",
+          "VLAN 40 (propuesta)"
+        ],
+        [
+          "Riesgo",
+          "Sin aislamiento — ver R2"
+        ],
+        [
+          "Cantidad",
+          "No suministrada"
+        ]
+      ],
+      "riesgo": "R2"
+    }
+  ],
+  "enlaces": [
+    {
+      "de": "isp1",
+      "a": "fw",
+      "tipo": "wan",
+      "etiqueta": "WAN1"
+    },
+    {
+      "de": "isp2",
+      "a": "fw",
+      "tipo": "wan",
+      "etiqueta": "WAN2"
+    },
+    {
+      "de": "fw",
+      "a": "internet",
+      "tipo": "internet",
+      "etiqueta": "salida NAT"
+    },
+    {
+      "de": "fw",
+      "a": "fortiguard",
+      "tipo": "nube",
+      "etiqueta": "firmas y veredictos"
+    },
+    {
+      "de": "fw",
+      "a": "sw",
+      "tipo": "trunk",
+      "etiqueta": "troncal 1G"
+    },
+    {
+      "de": "sw",
+      "a": "usuarios",
+      "tipo": "lan",
+      "etiqueta": "VLAN 10"
+    },
+    {
+      "de": "sw",
+      "a": "servidores",
+      "tipo": "lan",
+      "etiqueta": "VLAN 20"
+    },
+    {
+      "de": "sw",
+      "a": "wifi",
+      "tipo": "lan",
+      "etiqueta": "VLAN 30"
+    },
+    {
+      "de": "sw",
+      "a": "iot",
+      "tipo": "lan",
+      "etiqueta": "VLAN 40"
+    }
+  ],
+  "riesgos": [
+    {
+      "id": "R1",
+      "titulo": "Equipo único, sin alta disponibilidad",
+      "texto": "Un solo FortiGate es punto único de falla. El alcance no incluye HA; si se requiere continuidad ante falla del equipo, debe cotizarse un segundo FortiGate y su clúster.",
+      "nodos": [
+        "fw"
+      ]
+    },
+    {
+      "id": "R2",
+      "titulo": "Invitados e IoT en la misma LAN",
+      "texto": "Invitados y dispositivos IoT comparten la red interna. Se propone segmentarlos en la VLAN 40 con políticas de aislamiento hacia servidores y usuarios.",
+      "nodos": [
+        "iot"
+      ]
+    }
+  ],
+  "remediacion": [
+    {
+      "id": "R1",
+      "titulo": "Equipo único, sin alta disponibilidad",
+      "causa": "El diseño contempla un FortiGate y ninguna unidad en espera: la falla del equipo deja la sede sin perímetro, sin SD-WAN y sin salida.",
+      "impacto": "Alto",
+      "prioridad": "Alta",
+      "accion": "Cotizar un segundo FortiGate 90G con su suscripción, configurarlo como par en alta disponibilidad (activo-pasivo) y conectar ambos equipos a los dos ISP y al switch LAN.",
+      "solucion": "Un clúster de dos equipos sincroniza sesiones y configuración: si el activo falla, el pasivo toma el tráfico con las mismas políticas y la misma zona SD-WAN.",
+      "elementos": [
+        "Segundo FortiGate 90G (FG-90G)",
+        "Suscripción Enterprise Protection para el segundo equipo, por confirmar vigencia",
+        "Cables de sincronización y puertos dedicados de HA",
+        "Prueba de conmutación documentada"
+      ],
+      "criterio": "Apagar el equipo activo en ventana controlada: el pasivo asume el tráfico y la navegación continúa sin reconfigurar políticas.",
+      "nodos": [
+        "fw"
+      ],
+      "chip": "Par en HA"
+    },
+    {
+      "id": "R2",
+      "titulo": "Invitados e IoT en la misma LAN",
+      "causa": "Invitados y dispositivos IoT comparten la red interna con usuarios y servidores, sin una política que impida el salto entre segmentos.",
+      "impacto": "Alto",
+      "prioridad": "Alta",
+      "accion": "Ubicar invitados e IoT en la VLAN 40 y crear políticas de aislamiento en el FortiGate: la VLAN 40 solo sale a Internet, sin acceso a la VLAN 10 ni a la VLAN 20.",
+      "solucion": "Cada segmento queda con su política: un dispositivo de invitados o IoT no alcanza servidores ni puestos, aunque comparta el mismo switch.",
+      "elementos": [
+        "VLAN 40 definida en el switch y en el FortiGate",
+        "Políticas de denegación VLAN 40 → VLAN 10 y VLAN 20",
+        "SSID de invitados separado del corporativo",
+        "Inventario de dispositivos IoT, por confirmar"
+      ],
+      "criterio": "Desde un equipo de la VLAN 40, un ping o una conexión a un servidor de la VLAN 20 no responde; la salida a Internet sí funciona.",
+      "nodos": [
+        "iot"
+      ],
+      "chip": "VLAN 40 aislada"
+    }
+  ],
+  "bom": [
+    {
+      "n": 1,
+      "equipo": "FortiGate 90G",
+      "sku": "FG-90G",
+      "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+      "cant": 1,
+      "tipo": "hardware"
+    },
+    {
+      "n": 2,
+      "equipo": "Enterprise Protection 3 años · FortiGate 90G",
+      "sku": "FC-10-0090G-809-02-36",
+      "desc": "IPS, DLP, AMP, antispam, malware con IA, control de aplicaciones, filtrado URL/DNS/video, FortiConverter, IoT Security, Security Rating y FortiCare Premium",
+      "cant": 1,
+      "tipo": "servicio"
+    }
+  ],
+  "fuentes": [
+    "BOM de la propuesta — 2 líneas: equipo y suscripción de tres años, con SKU y cantidad (sin precios).",
+    "Diagrama de la sede — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto.",
+    "Propuesta técnica del anexo — especificaciones del FortiGate 90G y alcance del bundle Enterprise Protection."
+  ],
+  "alcance": [
+    "Solo producto y arquitectura: sin precios, sin SLAs y sin condiciones comerciales.",
+    "Sin datos del cliente, de contacto ni direcciones IP; los anchos de banda de los ISP no fueron suministrados.",
+    "Inventario de usuarios, servidores y AP no confirmado: se publica como «por confirmar».",
+    "Las VLAN 10, 20, 30 y 40 son una propuesta sujeta a validación."
+  ],
+  "textos": {
+    "titulo_h1": "Dos salidas a Internet,",
+    "titulo_grad": "un solo perímetro",
+    "hero_lead": "El tráfico de la sede elige la mejor ruta sin perder el control ni la visibilidad: dos proveedores en una zona SD-WAN, cuatro segmentos en la LAN y un FortiGate 90G que inspecciona antes de enrutar. Abre cualquier equipo para ver su ficha y sus conexiones.",
+    "mapa_titulo": "De los proveedores al segmento de invitados",
+    "mapa_lead": "Filtra por zona, activa los flujos o pulsa un equipo para ver su detalle. La etiqueta R marca los riesgos declarados en el alcance.",
+    "bom_lead": "El equipo y la suscripción de tres años del alcance, con su SKU y su cantidad. Sin precios ni condiciones comerciales.",
+    "riesgos_lead": "No son fallas de configuración: son decisiones de alcance que el documento declara. Cada una tiene un plan con su acción, sus elementos y su criterio de prueba.",
+    "rem_contexto_html": "<p>El BOM cubre <b>un FortiGate 90G y su suscripción de tres años</b>; la topología declara dos huecos de alcance: no hay <b>alta disponibilidad</b> y <b>invitados e IoT comparten la LAN</b>. Esta demo no cotiza ni configura equipos: muestra qué falta y cómo se cierra.</p>"
+  },
+  "iconosPropios": {},
+  "filtros": [
+    {
+      "id": "todo",
+      "nombre": "Todo el mapa",
+      "nodos": null
+    },
+    {
+      "id": "zn_int",
+      "nombre": "Internet",
+      "nodos": [
+        "isp1",
+        "isp2",
+        "internet",
+        "fortiguard"
+      ]
+    },
+    {
+      "id": "zn_per",
+      "nombre": "Perímetro",
+      "nodos": [
+        "fw"
+      ]
+    },
+    {
+      "id": "zn_lan",
+      "nombre": "LAN",
+      "nodos": [
+        "sw",
+        "usuarios",
+        "servidores",
+        "wifi",
+        "iot"
+      ]
+    },
+    {
+      "id": "riesgos",
+      "nombre": "Riesgos",
+      "nodos": [
+        "fw",
+        "iot"
+      ]
+    }
+  ]
+}

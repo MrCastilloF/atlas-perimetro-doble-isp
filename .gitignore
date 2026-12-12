@@ -1,0 +1,17 @@
+# dependencias locales (la página no usa ninguna)
+node_modules/
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# capturas y exportaciones de trabajo
+capturas/
+*.png.tmp
+
+# archivos de origen del cliente: no se publican
+originales/
+*.drawio
+*.xlsx
+*.docx
+*.pdf
