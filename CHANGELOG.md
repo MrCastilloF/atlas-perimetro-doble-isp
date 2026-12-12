@@ -1,5 +1,29 @@
 # Cambios
 
+## 3.0 — 2026-12-11
+
+Versión con los **escenarios del BOM**: cada vigencia del documento v3, con todas sus alternativas de compra.
+
+### Contenido
+
+- **Selector de vigencia** en la sección del BOM: **1 año · 3 años · 5 años**, con botones, `aria-pressed` y
+  una nota que se actualiza al cambiar (líneas, unidades y alternativas del escenario elegido).
+- **Todas las alternativas por vigencia** (7 líneas cada una): equipo FG-90G; bundle con UTP; bundle con
+  Enterprise; licencia ATP; licencia UTP; licencia Enterprise; servicios de implementación. Los SKU cambian por
+  vigencia (`-12`, `-36`, `-60`) y cada alternativa está marcada como tal.
+- **Unidades sin sumar alternativas**: la portada y las pastillas cuentan solo lo que no es alternativa
+  (equipo y servicios = 2 unidades), y hay una pastilla con el número de alternativas.
+- La nota de cada escenario cita el criterio del documento: la vigencia de tres años es la recomendada con
+  Enterprise Protection.
+- Sin cambios en el mapa: 3 zonas, 10 nodos, 9 enlaces, 2 riesgos y 2 planes.
+
+### Técnico
+
+- El BOM deja de ser una lista plana: `datos/proyecto.json` incorpora `escenarios` y cada línea admite
+  `alternativa: true`.
+- Verificación: **30/30** comprobaciones (incluye selector visible, cambio de escenario en navegador y
+  coherencia de cada escenario).
+
 ## 2.0 — 2026-12-11
 
 Versión construida con los entregables vigentes del expediente: **BOM v3**, **análisis de servicios v2**,

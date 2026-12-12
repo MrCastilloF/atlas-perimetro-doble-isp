@@ -4,11 +4,11 @@
     "lema": "Mapa vivo de red y seguridad",
     "escenario": "Sede principal · doble ISP con SD-WAN",
     "fabricante": "Fortinet",
-    "version": "2.0",
+    "version": "3.0",
     "fecha": "2026-12-11",
     "repo": "https://github.com/MrCastilloF/atlas-perimetro-doble-isp",
     "autor": "MrCastilloF",
-    "descripcion": "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, licenciamiento ATP/UTP/Enterprise en uno, tres o cinco años, alcance de implementación sin precios y dos riesgos declarados. Versión 2.0, documento estático sin backend.",
+    "descripcion": "Mapa interactivo del perímetro de la sede: doble ISP con SD-WAN sobre FortiGate 90G, BOM por vigencia (uno, tres y cinco años) con todas las alternativas de licenciamiento, alcance de implementación sin precios y dos riesgos declarados. Versión 3.0.",
     "licencia": "MIT"
   },
   "vistas": {
@@ -453,6 +453,240 @@
       "chip": "VLAN 40 aislada"
     }
   ],
+  "fuentes": [
+    "BOM vigente (v3) — tres hojas por vigencia: equipo FG-90G, bundles con UTP y Enterprise, y licencias ATP, UTP y Enterprise por línea. Sin precios en este mapa.",
+    "Análisis de servicios (v2) — alcance y dimensión en horas de la implementación: 63 h con soporte opcional y 53 h sin él.",
+    "Documento técnico (v3) — especificaciones del FortiGate 90G, comparación ATP/UTP/Enterprise, alcance de implementación y exclusiones.",
+    "Topología de la sede (v2) — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto."
+  ],
+  "alcance": [
+    "Solo producto y arquitectura: sin precios, sin descuentos, sin SLAs y sin condiciones comerciales.",
+    "Sin datos del cliente, de contacto ni direcciones IP; los anchos de banda de los ISP no fueron suministrados.",
+    "El FortiGate 80F no forma parte de la oferta: la serie F está en fin de ciclo y la serie G la reemplaza.",
+    "Cada vigencia (1, 3 o 5 años) trae todas las alternativas de compra del BOM v3: equipo solo, bundle con el equipo o licencia suelta; no se suman entre sí.",
+    "ATP no tiene bundle de equipo en la lista 2026 Q4: se adquiere como licencia FC-10-0090G-928.",
+    "Quedan fuera de alcance: segundo FortiGate y HA, configuración de servidores y aplicaciones, cableado y óptica, administración permanente, monitoreo 24x7 y SLAs.",
+    "Inventario de usuarios, servidores y AP no confirmado: se publica como «por confirmar».",
+    "Las VLAN 10, 20, 30 y 40 son una propuesta sujeta a validación."
+  ],
+  "textos": {
+    "titulo_h1": "Dos salidas a Internet,",
+    "titulo_grad": "un solo perímetro",
+    "hero_lead": "El tráfico de la sede elige la mejor ruta sin perder el control ni la visibilidad: dos proveedores en una zona SD-WAN, cuatro segmentos en la LAN y un FortiGate 90G que inspecciona antes de enrutar. Licenciamiento ATP, UTP o Enterprise Protection en uno, tres o cinco años, y la implementación descrita sin valores. Abre cualquier equipo para ver su ficha y sus conexiones.",
+    "mapa_titulo": "De los proveedores al segmento de invitados",
+    "mapa_lead": "Filtra por zona, activa los flujos o pulsa un equipo para ver su detalle. La etiqueta R marca los riesgos declarados en el alcance.",
+    "bom_lead": "Elige la vigencia y el BOM muestra las alternativas de compra de esa hoja: equipo solo, bundle con el equipo o licencia suelta. Las líneas marcadas como alternativa no se suman entre sí y este documento no publica valores.",
+    "riesgos_lead": "No son fallas de configuración: son decisiones de alcance que el documento declara. Cada una tiene un plan con su acción, sus elementos y su criterio de prueba.",
+    "rem_contexto_html": "<p>El BOM cubre <b>un FortiGate 90G, su licenciamiento y la implementación</b>; la topología declara dos huecos de alcance: no hay <b>alta disponibilidad</b> y <b>invitados e IoT comparten la LAN</b>. Esta demo no cotiza ni configura equipos: muestra qué falta y cómo se cierra.</p>",
+    "escenarios_label": "Vigencia del licenciamiento"
+  },
+  "escenarios": [
+    {
+      "id": "vigencia-12",
+      "nombre": "1 año",
+      "nota": "Vigencia corta del BOM vigente; el licenciamiento no cambia la topología.",
+      "bom": [
+        {
+          "n": 1,
+          "equipo": "FortiGate 90G",
+          "sku": "FG-90G",
+          "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+          "cant": 1,
+          "tipo": "hardware"
+        },
+        {
+          "n": 2,
+          "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+          "sku": "FG-90G-BDL-950-12",
+          "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 12 meses. Alternativa al equipo solo; no se suma al resto",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 3,
+          "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+          "sku": "FG-90G-BDL-809-12",
+          "desc": "Equipo, FortiCare Premium y Enterprise Protection por 12 meses. Alternativa al equipo solo; no se suma al resto",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 4,
+          "equipo": "Licencia ATP",
+          "sku": "FC-10-0090G-928-02-12",
+          "desc": "Advanced Threat Protection por 12 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 5,
+          "equipo": "Licencia UTP",
+          "sku": "FC-10-0090G-950-02-12",
+          "desc": "Unified Threat Protection por 12 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 6,
+          "equipo": "Licencia Enterprise Protection",
+          "sku": "FC-10-0090G-809-02-12",
+          "desc": "Enterprise Protection por 12 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 7,
+          "equipo": "Servicios de implementación",
+          "sku": "No aplica",
+          "desc": "Levantamiento y diseño, registro y activación, instalación física, SD-WAN de doble ISP, perfiles de seguridad, migración, pruebas, documentación y transferencia; 63 h con la bolsa de soporte opcional y 53 h sin ella",
+          "cant": 1,
+          "tipo": "servicio"
+        }
+      ]
+    },
+    {
+      "id": "vigencia-36",
+      "nombre": "3 años",
+      "nota": "Vigencia recomendada por el documento técnico con Enterprise Protection.",
+      "bom": [
+        {
+          "n": 1,
+          "equipo": "FortiGate 90G",
+          "sku": "FG-90G",
+          "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+          "cant": 1,
+          "tipo": "hardware"
+        },
+        {
+          "n": 2,
+          "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+          "sku": "FG-90G-BDL-950-36",
+          "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 36 meses. Alternativa al equipo solo; no se suma al resto",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 3,
+          "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+          "sku": "FG-90G-BDL-809-36",
+          "desc": "Equipo, FortiCare Premium y Enterprise Protection por 36 meses. Alternativa al equipo solo; no se suma al resto",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 4,
+          "equipo": "Licencia ATP",
+          "sku": "FC-10-0090G-928-02-36",
+          "desc": "Advanced Threat Protection por 36 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 5,
+          "equipo": "Licencia UTP",
+          "sku": "FC-10-0090G-950-02-36",
+          "desc": "Unified Threat Protection por 36 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 6,
+          "equipo": "Licencia Enterprise Protection",
+          "sku": "FC-10-0090G-809-02-36",
+          "desc": "Enterprise Protection por 36 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 7,
+          "equipo": "Servicios de implementación",
+          "sku": "No aplica",
+          "desc": "Levantamiento y diseño, registro y activación, instalación física, SD-WAN de doble ISP, perfiles de seguridad, migración, pruebas, documentación y transferencia; 63 h con la bolsa de soporte opcional y 53 h sin ella",
+          "cant": 1,
+          "tipo": "servicio"
+        }
+      ]
+    },
+    {
+      "id": "vigencia-60",
+      "nombre": "5 años",
+      "nota": "Vigencia larga del BOM vigente; el licenciamiento no cambia la topología.",
+      "bom": [
+        {
+          "n": 1,
+          "equipo": "FortiGate 90G",
+          "sku": "FG-90G",
+          "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+          "cant": 1,
+          "tipo": "hardware"
+        },
+        {
+          "n": 2,
+          "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+          "sku": "FG-90G-BDL-950-60",
+          "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 60 meses. Alternativa al equipo solo; no se suma al resto",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 3,
+          "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+          "sku": "FG-90G-BDL-809-60",
+          "desc": "Equipo, FortiCare Premium y Enterprise Protection por 60 meses. Alternativa al equipo solo; no se suma al resto",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 4,
+          "equipo": "Licencia ATP",
+          "sku": "FC-10-0090G-928-02-60",
+          "desc": "Advanced Threat Protection por 60 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 5,
+          "equipo": "Licencia UTP",
+          "sku": "FC-10-0090G-950-02-60",
+          "desc": "Unified Threat Protection por 60 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 6,
+          "equipo": "Licencia Enterprise Protection",
+          "sku": "FC-10-0090G-809-02-60",
+          "desc": "Enterprise Protection por 60 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI. Licencia sin equipo",
+          "cant": 1,
+          "tipo": "servicio",
+          "alternativa": true
+        },
+        {
+          "n": 7,
+          "equipo": "Servicios de implementación",
+          "sku": "No aplica",
+          "desc": "Levantamiento y diseño, registro y activación, instalación física, SD-WAN de doble ISP, perfiles de seguridad, migración, pruebas, documentación y transferencia; 63 h con la bolsa de soporte opcional y 53 h sin ella",
+          "cant": 1,
+          "tipo": "servicio"
+        }
+      ]
+    }
+  ],
+  "iconosPropios": {},
   "bom": [
     {
       "n": 1,
@@ -464,14 +698,51 @@
     },
     {
       "n": 2,
-      "equipo": "Enterprise Protection 3 años · FortiGate 90G",
-      "sku": "FC-10-0090G-809-02-36",
-      "desc": "IPS, DLP, AMP, antispam, malware con IA, control de aplicaciones, filtrado URL/DNS/video, FortiConverter, IoT Security, Security Rating, Shadow AI y FortiCare Premium",
+      "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+      "sku": "FG-90G-BDL-950-12",
+      "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 12 meses. Alternativa al equipo solo; no se suma al resto",
       "cant": 1,
-      "tipo": "servicio"
+      "tipo": "servicio",
+      "alternativa": true
     },
     {
       "n": 3,
+      "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+      "sku": "FG-90G-BDL-809-12",
+      "desc": "Equipo, FortiCare Premium y Enterprise Protection por 12 meses. Alternativa al equipo solo; no se suma al resto",
+      "cant": 1,
+      "tipo": "servicio",
+      "alternativa": true
+    },
+    {
+      "n": 4,
+      "equipo": "Licencia ATP",
+      "sku": "FC-10-0090G-928-02-12",
+      "desc": "Advanced Threat Protection por 12 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium. Licencia sin equipo",
+      "cant": 1,
+      "tipo": "servicio",
+      "alternativa": true
+    },
+    {
+      "n": 5,
+      "equipo": "Licencia UTP",
+      "sku": "FC-10-0090G-950-02-12",
+      "desc": "Unified Threat Protection por 12 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2. Licencia sin equipo",
+      "cant": 1,
+      "tipo": "servicio",
+      "alternativa": true
+    },
+    {
+      "n": 6,
+      "equipo": "Licencia Enterprise Protection",
+      "sku": "FC-10-0090G-809-02-12",
+      "desc": "Enterprise Protection por 12 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI. Licencia sin equipo",
+      "cant": 1,
+      "tipo": "servicio",
+      "alternativa": true
+    },
+    {
+      "n": 7,
       "equipo": "Servicios de implementación",
       "sku": "No aplica",
       "desc": "Levantamiento y diseño, registro y activación, instalación física, SD-WAN de doble ISP, perfiles de seguridad, migración, pruebas, documentación y transferencia; 63 h con la bolsa de soporte opcional y 53 h sin ella",
@@ -479,33 +750,6 @@
       "tipo": "servicio"
     }
   ],
-  "fuentes": [
-    "BOM vigente (v3) — tres hojas por vigencia: equipo FG-90G, bundles con UTP y Enterprise, y licencias ATP, UTP y Enterprise por línea. Sin precios en este mapa.",
-    "Análisis de servicios (v2) — alcance y dimensión en horas de la implementación: 63 h con soporte opcional y 53 h sin él.",
-    "Documento técnico (v3) — especificaciones del FortiGate 90G, comparación ATP/UTP/Enterprise, alcance de implementación y exclusiones.",
-    "Topología de la sede (v2) — 3 zonas, 10 nodos y 9 enlaces con su VLAN o puerto."
-  ],
-  "alcance": [
-    "Solo producto y arquitectura: sin precios, sin descuentos, sin SLAs y sin condiciones comerciales.",
-    "Sin datos del cliente, de contacto ni direcciones IP; los anchos de banda de los ISP no fueron suministrados.",
-    "El FortiGate 80F no forma parte de la oferta: la serie F está en fin de ciclo y la serie G la reemplaza.",
-    "El licenciamiento puede ser ATP, UTP o Enterprise Protection, en uno, tres o cinco años; no modifica la topología y aquí se detalla la recomendación de tres años.",
-    "El equipo puede comprarse solo, con licencia aparte o como bundle con FortiCare y Fortiguard; las alternativas del BOM v3 no se suman entre sí.",
-    "Quedan fuera de alcance: segundo FortiGate y HA, configuración de servidores y aplicaciones, cableado y óptica, administración permanente, monitoreo 24x7 y SLAs.",
-    "Inventario de usuarios, servidores y AP no confirmado: se publica como «por confirmar».",
-    "Las VLAN 10, 20, 30 y 40 son una propuesta sujeta a validación."
-  ],
-  "textos": {
-    "titulo_h1": "Dos salidas a Internet,",
-    "titulo_grad": "un solo perímetro",
-    "hero_lead": "El tráfico de la sede elige la mejor ruta sin perder el control ni la visibilidad: dos proveedores en una zona SD-WAN, cuatro segmentos en la LAN y un FortiGate 90G que inspecciona antes de enrutar. Licenciamiento ATP, UTP o Enterprise Protection en uno, tres o cinco años, y la implementación descrita sin valores. Abre cualquier equipo para ver su ficha y sus conexiones.",
-    "mapa_titulo": "De los proveedores al segmento de invitados",
-    "mapa_lead": "Filtra por zona, activa los flujos o pulsa un equipo para ver su detalle. La etiqueta R marca los riesgos declarados en el alcance.",
-    "bom_lead": "El equipo, la licencia recomendada de tres años y el alcance de implementación. El licenciamiento también puede tomarse solo o como bundle con el equipo; las alternativas no se suman y sus valores no se publican aquí.",
-    "riesgos_lead": "No son fallas de configuración: son decisiones de alcance que el documento declara. Cada una tiene un plan con su acción, sus elementos y su criterio de prueba.",
-    "rem_contexto_html": "<p>El BOM cubre <b>un FortiGate 90G, su licenciamiento y la implementación</b>; la topología declara dos huecos de alcance: no hay <b>alta disponibilidad</b> y <b>invitados e IoT comparten la LAN</b>. Esta demo no cotiza ni configura equipos: muestra qué falta y cómo se cierra.</p>"
-  },
-  "iconosPropios": {},
   "filtros": [
     {
       "id": "todo",

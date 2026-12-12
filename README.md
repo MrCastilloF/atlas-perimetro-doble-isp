@@ -1,6 +1,6 @@
 # Perímetro · Red y seguridad Fortinet · Sede principal · doble ISP con SD-WAN
 
-Demo estática de una topología de red y ciberseguridad Fortinet: **3 zonas, 10 nodos y 9 enlaces**, con 2 riesgos declarados, más el BOM del proyecto (3 líneas). El mapa es interactivo: cada equipo se abre en un panel con su función, su ficha y sus conexiones; cada enlace indica qué transporta.
+Demo estática de una topología de red y ciberseguridad Fortinet: **3 zonas, 10 nodos y 9 enlaces**, con 2 riesgos declarados, más el BOM del proyecto (7 líneas). El mapa es interactivo: cada equipo se abre en un panel con su función, su ficha y sus conexiones; cada enlace indica qué transporta.
 
 Sin backend, sin dependencias externas y sin paso de compilación: HTML, CSS y JavaScript servidos tal cual desde GitHub Pages.
 
@@ -15,7 +15,7 @@ Sin backend, sin dependencias externas y sin paso de compilación: HTML, CSS y J
 | Portada | Cifras del proyecto calculadas desde los datos: zonas, nodos, enlaces, líneas de BOM, unidades y riesgos |
 | Mapa interactivo | Zonas con su color, nodos con icono, enlaces animados y filtros por capa |
 | Leyenda | Colores de zona y tipos de enlace, más la marca de riesgo |
-| BOM | Las 3 líneas con SKU, descripción y cantidad, filtrables por tipo. Sin precios |
+| BOM | 3 vigencias con sus alternativas de compra: equipo, bundle o licencia. Sin precios |
 | Riesgos | 2 riesgos declarados; al pulsarlos se abre el equipo relacionado en el mapa |
 | Acerca de | Propósito, alcance, fuentes y límites de la demo |
 | Versión móvil | El mapa se sustituye por una lista por zonas; el panel aparece al seleccionar un equipo |
@@ -97,4 +97,4 @@ La página se comprobó antes de publicarse: sin peticiones externas, sin errore
 
 ---
 
-Generado con el skill **atlas-mapa-vivo-2d** · escenario Sede principal · doble ISP con SD-WAN · v2.0 · 2026-12-11
+Generado con el skill **atlas-mapa-vivo-2d** · escenario Sede principal · doble ISP con SD-WAN · v3.0 · 2026-12-11

@@ -18,6 +18,7 @@
   const TIPOS_ENLACE = ATLAS.TIPOS_ENLACE || {};
   const RIESGOS = ATLAS.RIESGOS || [];
   const BOM = ATLAS.BOM || [];
+  const ESCENARIOS = ATLAS.ESCENARIOS || [];
   const FILTROS = ATLAS.FILTROS || [];
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -31,6 +32,7 @@
     etiquetas: false,
     panel: true,
     tipoBom: "todo",
+    escenario: ESCENARIOS.length > 1 ? ESCENARIOS[0].id : null,
   };
 
   const zonaPorId = new Map(ZONAS.map((z) => [z.id, z]));
@@ -94,13 +96,26 @@
 
   /* ---------------------------------------------------------------- cifras */
 
+  /* Líneas del escenario activo: sin escenarios se usa el BOM único. */
+  function bomVigente() {
+    if (ESCENARIOS.length > 1) {
+      const esc = ESCENARIOS.find((e) => e.id === estado.escenario) || ESCENARIOS[0];
+      return { lineas: esc.bom || [], escenario: esc };
+    }
+    return { lineas: BOM, escenario: null };
+  }
+
+  /* Unidades: las líneas marcadas como alternativa no se suman. */
+  const unidadesDe = (lineas) => lineas.filter((l) => !l.alternativa).reduce((t, l) => t + l.cant, 0);
+
   function pintarCifras() {
-    const unidades = BOM.reduce((t, l) => t + l.cant, 0);
+    const { lineas } = bomVigente();
+    const unidades = unidadesDe(lineas);
     const valores = {
       zonas: ZONAS.length,
       nodos: NODOS.length,
       enlaces: ENLACES.length,
-      bom: BOM.length,
+      bom: lineas.length,
       unidades,
       riesgos: RIESGOS.length,
     };
@@ -513,7 +528,9 @@
 
   function pintarBom() {
     const tbody = $("#tabla-bom tbody");
-    if (!tbody || !BOM.length) return;
+    if (!tbody) return;
+    const { lineas, escenario } = bomVigente();
+    if (!lineas.length) return;
     tbody.innerHTML = "";
 
     const categorias = [
@@ -521,22 +538,41 @@
       ["servicio", "Suscripciones"],
       ["optica", "Óptica y PoE"],
     ];
-    const tipos = [["todo", "Todo"], ...categorias.filter(([id]) => BOM.some((l) => l.tipo === id))];
+    const tipos = [["todo", "Todo"], ...categorias.filter(([id]) => lineas.some((l) => l.tipo === id))];
 
     const render = (tipo) => {
       tbody.innerHTML = "";
-      const filas = tipo === "todo" ? BOM : BOM.filter((l) => l.tipo === tipo);
+      const filas = tipo === "todo" ? lineas : lineas.filter((l) => l.tipo === tipo);
       filas.forEach((l) => {
         const tr = document.createElement("tr");
+        const chip = l.alternativa ? ' <span class="marca-alt">alternativa</span>' : "";
         tr.innerHTML = `
           <td class="c-num">${l.n}</td>
-          <td>${l.equipo}</td>
+          <td>${l.equipo}${chip}</td>
           <td><span class="sku">${l.sku}</span></td>
           <td class="desc">${l.desc}</td>
           <td class="c-cant">${l.cant}</td>`;
         tbody.appendChild(tr);
       });
     };
+
+    /* Selector de escenarios del BOM. */
+    const control = $("#escenarios-bom");
+    if (control) {
+      control.innerHTML = "";
+      ESCENARIOS.forEach((esc) => {
+        const b = html("button", { class: "escenario-btn", type: "button" }, esc.nombre);
+        b.setAttribute("aria-pressed", String(escenario ? esc.id === escenario.id : false));
+        if (esc.nota) b.title = esc.nota;
+        b.addEventListener("click", () => {
+          estado.escenario = esc.id;
+          estado.tipoBom = "todo";
+          pintarCifras();
+          pintarBom();
+        });
+        control.appendChild(b);
+      });
+    }
 
     const cont = $("#filtros-bom");
     if (cont) {
@@ -558,17 +594,29 @@
     const resumen = $("#bom-resumen");
     if (resumen) {
       resumen.innerHTML = "";
-      const suma = (tipo) => BOM.filter((l) => l.tipo === tipo).reduce((t, l) => t + l.cant, 0);
+      const suma = (tipo) => lineas.filter((l) => l.tipo === tipo && !l.alternativa).reduce((t, l) => t + l.cant, 0);
+      const alternativas = lineas.filter((l) => l.alternativa).length;
       const filas = [
-        ["Líneas", BOM.length],
-        ["Unidades", BOM.reduce((t, l) => t + l.cant, 0)],
+        ["Líneas", lineas.length],
+        ["Unidades", unidadesDe(lineas)],
         ...categorias.map(([id, nombre]) => [nombre, suma(id)]),
+        ...(alternativas ? [["Alternativas", alternativas]] : []),
       ];
       filas.forEach(([k, v]) => {
         const p = html("span", { class: "pastilla" });
         p.innerHTML = `<b>${v}</b> ${k}`;
         resumen.appendChild(p);
       });
+    }
+
+    const nota = $("#escenarios-nota");
+    if (nota) {
+      if (escenario) {
+        const alternativas = lineas.filter((l) => l.alternativa).length;
+        nota.textContent = `${escenario.nombre}: ${lineas.length} líneas, ${unidadesDe(lineas)} unidades${alternativas ? ` y ${alternativas} alternativas de compra que no se suman` : ""}.${escenario.nota ? " " + escenario.nota : ""}`;
+      } else {
+        nota.textContent = "";
+      }
     }
 
     render("todo");
@@ -654,3 +702,4 @@
     iniciar();
   }
 })();
+

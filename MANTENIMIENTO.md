@@ -42,6 +42,26 @@ Si no hay acceso al skill, se puede editar `datos/proyecto.json` para documentar
 - **Sin datos del cliente.** No se publican nombres, contactos, correos, teléfonos, IP ni los archivos de origen del proyecto.
 - **Sin dependencias externas.** Nada de CDN, fuentes remotas ni imágenes enlazadas: iconos SVG en línea y cero peticiones fuera del propio sitio. `verificar.mjs` falla si aparece una.
 
+## Escenarios del BOM
+
+El BOM se publica por **vigencias**, no como una lista única. En `datos/proyecto.json`, el bloque
+`escenarios` define cada vigencia:
+
+```json
+"escenarios": [
+  { "id": "vigencia-36", "nombre": "3 años", "nota": "Vigencia recomendada", "bom": [ … líneas … ] }
+]
+```
+
+- Con **dos o más** escenarios se publica el selector en la sección del BOM; con uno solo se muestra el BOM
+  tal cual.
+- Cada línea puede llevar `"alternativa": true`: son opciones de compra entre las que se elige una y **no se
+  suman**. Las unidades del BOM y las pastillas de resumen cuentan solo las líneas que no son alternativas.
+- Los contadores de portada (líneas y unidades) siguen el escenario elegido.
+
+Para añadir una vigencia nueva: añade el objeto a `escenarios`, regenera con `iniciar.mjs --forzar` y vuelve a
+pegar el tema visual.
+
 ## Tema visual del proyecto
 
 `assets/styles.css` termina con un bloque marcado **«AJUSTE DE PROYECTO · alto impacto visual»**: cabecera y
@@ -54,13 +74,14 @@ pegarlo al final de `assets/styles.css`. La copia de referencia se mantiene fuer
 
 ## Comprobado en la publicación
 
-- 3 zonas · 10 nodos · 9 enlaces · 3 líneas de BOM · 2 riesgos y 2 planes.
+- 3 zonas · 10 nodos · 9 enlaces · 3 escenarios de BOM (7 líneas cada uno) · 2 riesgos y 2 planes.
+- Selector de vigencia: al cambiar de escenario se recalculan tabla, pastillas y cifras de portada.
 - Sin peticiones externas, sin errores de consola, sin desbordamiento a 1440 px y a 500 px.
 - Selección de equipo con ficha, filtros por capa, tabla del BOM y diálogo de remediación en marcha.
 
-## Trazabilidad de la versión 2.0
+## Trazabilidad de las versiones
 
-Esta versión toma los entregables vigentes del expediente (BOM v3, análisis de servicios v2, documento
-técnico v3 y topología v2). Lo que cambió respecto de la 1.0 está en `CHANGELOG.md`; los archivos de origen
-no se publican y aquí solo se citan por su tipo y vigencia.
+La 2.0 y la 3.0 toman los entregables vigentes del expediente (BOM v3, análisis de servicios v2, documento
+técnico v3 y topología v2). Lo que cambió en cada versión está en `CHANGELOG.md`; los archivos de origen no se
+publican y aquí solo se citan por su tipo y vigencia.
 
