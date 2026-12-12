@@ -42,6 +42,16 @@ Si no hay acceso al skill, se puede editar `datos/proyecto.json` para documentar
 - **Sin datos del cliente.** No se publican nombres, contactos, correos, teléfonos, IP ni los archivos de origen del proyecto.
 - **Sin dependencias externas.** Nada de CDN, fuentes remotas ni imágenes enlazadas: iconos SVG en línea y cero peticiones fuera del propio sitio. `verificar.mjs` falla si aparece una.
 
+## Tema visual del proyecto
+
+`assets/styles.css` termina con un bloque marcado **«AJUSTE DE PROYECTO · alto impacto visual»**: cabecera y
+portada en azul profundo, acentos luminosos, tarjetas de cifras en vidrio y pie oscuro. Es solo color y
+profundidad: no cambia estructura, contenido ni accesibilidad.
+
+Ese bloque **no lo genera el skill**. Si se regenera el sitio con `iniciar.mjs`, se pierde: hay que volver a
+pegarlo al final de `assets/styles.css`. La copia de referencia se mantiene fuera del repositorio, en
+`atlas/tema-alto-impacto.css`.
+
 ## Comprobado en la publicación
 
 - 3 zonas · 10 nodos · 9 enlaces · 2 líneas de BOM · 2 riesgos y 2 planes.

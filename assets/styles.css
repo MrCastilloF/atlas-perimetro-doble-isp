@@ -907,3 +907,145 @@ h3 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: 
   margin: 18px 0 0;
 }
 .riesgos-accion-nota { font-size: 12.5px; color: var(--muted); }
+
+/* =============================================================================
+   AJUSTE DE PROYECTO · alto impacto visual
+   Capa encima del diseño Atlas: cabecera y portada en azul profundo, acentos
+   luminosos y pie oscuro. No cambia estructura, contenido ni accesibilidad.
+   Si se regenera el sitio con iniciar.mjs, volver a pegar este bloque al final.
+   ========================================================================== */
+
+:root {
+  --tinta-0: #06101f;
+  --tinta-1: #0a1930;
+  --tinta-2: #0e2038;
+  --cielo: #e8f0fa;
+  --cielo-suave: rgba(214, 228, 245, 0.78);
+  --borde-oscuro: rgba(255, 255, 255, 0.12);
+}
+
+/* --- cabecera ------------------------------------------------------------- */
+
+.topbar {
+  background: rgba(6, 16, 31, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, #2dd4bf 0%, #3b82f6 45%, #f97316 100%);
+  opacity: 0.9;
+}
+.marca-texto b { color: #ffffff; }
+.marca-texto small { color: var(--cielo-suave); }
+.marca-icono { color: #5eead4; filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.45)); }
+.nav a { color: var(--cielo-suave); }
+.nav a:hover, .nav a:focus-visible { background: rgba(255, 255, 255, 0.09); color: #ffffff; }
+.gh { color: var(--cielo-suave); }
+.gh:hover { color: #ffffff; }
+.btn-issues {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(45, 212, 191, 0.14);
+  color: #c7f9ef;
+}
+.btn-issues:hover { background: rgba(45, 212, 191, 0.22); color: #ffffff; }
+
+/* --- portada -------------------------------------------------------------- */
+
+.hero {
+  background:
+    radial-gradient(120% 90% at 88% -10%, rgba(59, 130, 246, 0.3), transparent 60%),
+    radial-gradient(90% 80% at 8% 0%, rgba(45, 212, 191, 0.22), transparent 62%),
+    linear-gradient(168deg, var(--tinta-0) 0%, var(--tinta-1) 52%, var(--tinta-2) 100%);
+  color: var(--cielo);
+  padding-top: clamp(64px, 8vw, 112px);
+  padding-bottom: clamp(44px, 6vw, 76px);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+}
+.hero-fondo {
+  background:
+    radial-gradient(58% 60% at 18% 12%, rgba(45, 212, 191, 0.3), transparent 62%),
+    radial-gradient(52% 56% at 82% 6%, rgba(59, 130, 246, 0.32), transparent 64%),
+    radial-gradient(60% 60% at 50% 100%, rgba(249, 115, 22, 0.22), transparent 70%);
+}
+.hero-fondo::after {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+.hero .eyebrow { color: rgba(196, 214, 236, 0.8); }
+.hero .eyebrow em { color: #ffffff; }
+.hero .punto { background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18), 0 0 22px rgba(45, 212, 191, 0.7); }
+.hero h1 { color: #ffffff; text-wrap: balance; }
+.hero .grad {
+  background: linear-gradient(100deg, #5eead4 0%, #60a5fa 48%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero .lead { color: rgba(222, 233, 247, 0.82); }
+
+.hero .btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #eaf2fb;
+  backdrop-filter: blur(6px);
+}
+.hero .btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(94, 234, 212, 0.55); }
+.hero .btn.primario {
+  background: linear-gradient(100deg, #0d9484 0%, #2f6fed 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 20px 44px -20px rgba(47, 111, 237, 0.9), 0 0 0 1px rgba(94, 234, 212, 0.28) inset;
+}
+.hero .btn.primario:hover { filter: brightness(1.08); }
+
+.hero .cifras div {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+.hero .cifras dt { color: rgba(196, 214, 236, 0.72); }
+.hero .cifras dd { color: #ffffff; }
+
+/* --- secciones y mapa ----------------------------------------------------- */
+
+.seccion-cabeza h2 { letter-spacing: -0.03em; }
+.seccion .eyebrow .punto { box-shadow: 0 0 0 4px rgba(13, 148, 132, 0.16), 0 0 16px rgba(13, 148, 132, 0.55); }
+
+.mapa { box-shadow: 0 30px 70px -40px rgba(6, 16, 31, 0.55); }
+.nodo .tarjeta { filter: drop-shadow(0 8px 16px rgba(6, 16, 31, 0.1)); transition: filter 0.2s; }
+.nodo:hover .tarjeta, .nodo:focus-visible .tarjeta { filter: drop-shadow(0 14px 26px rgba(6, 16, 31, 0.22)); }
+.zona rect.fondo { fill-opacity: 0.075; }
+
+/* --- pie ------------------------------------------------------------------ */
+
+.pie {
+  background: linear-gradient(180deg, var(--tinta-2), var(--tinta-0));
+  border-top: 0;
+}
+.pie-fila { color: rgba(196, 214, 236, 0.66); }
+.pie b { color: #ffffff; }
+
+/* --- ajustes finos del ajuste de proyecto --------------------------------- */
+
+.topbar {
+  background: rgba(5, 14, 27, 0.9);
+  box-shadow: 0 10px 30px -22px rgba(0, 0, 0, 0.8);
+}
+.hero { padding-bottom: clamp(56px, 7vw, 96px); }
+.hero h1 { text-shadow: 0 22px 60px rgba(2, 8, 20, 0.55); }
+.hero::after {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(94, 234, 212, 0.5), rgba(59, 130, 246, 0.5), transparent);
+}
