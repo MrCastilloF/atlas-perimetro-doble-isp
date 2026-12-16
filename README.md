@@ -97,4 +97,4 @@ La página se comprobó antes de publicarse: sin peticiones externas, sin errore
 
 ---
 
-Generado con el skill **atlas-mapa-vivo-2d** · escenario Sede principal · doble ISP con SD-WAN · v3.0 · 2026-12-11
+Generado con el skill **atlas-mapa-vivo-2d** · escenario Sede principal · doble ISP con SD-WAN · v3.1 · 2026-12-11

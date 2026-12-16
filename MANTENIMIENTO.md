@@ -62,6 +62,17 @@ El BOM se publica por **vigencias**, no como una lista única. En `datos/proyect
 Para añadir una vigencia nueva: añade el objeto a `escenarios`, regenera con `iniciar.mjs --forzar` y vuelve a
 pegar el tema visual.
 
+## Alcance Enterprise y resumen corporativo
+
+Debajo de la tabla del BOM, la página publica dos bloques que vienen de `datos/proyecto.json`:
+
+- `alcanceEnterprise` — matriz servicio × ATP/UTP/Enterprise (Sí/No), con los servicios exclusivos de
+  Enterprise resaltados.
+- `resumenCorporativo` — tabla concepto/detalle con la síntesis de la sede.
+
+Si un bloque no tiene filas, su sección no se publica. Para cambiarlos se edita la especificación y se
+regenera; no se toca el HTML a mano.
+
 ## Tema visual del proyecto
 
 `assets/styles.css` termina con un bloque marcado **«AJUSTE DE PROYECTO · alto impacto visual»**: cabecera y

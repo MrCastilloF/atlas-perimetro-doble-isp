@@ -1,5 +1,25 @@
 # Cambios
 
+## 3.1 — 2026-12-16
+
+Mismas tablas que el demo 3D, ahora también en el Atlas: detalle de Enterprise y resumen corporativo.
+
+### Contenido
+
+- **Alcance Enterprise (detalle)**: matriz de 12 servicios (ATP / UTP / Enterprise) en la sección del BOM,
+  con los exclusivos de Enterprise resaltados —DLP, malware con IA, IoT, Security Rating y Shadow AI— y la
+  nota de que FortiConverter figura en la descripción del SKU, no como fila.
+- **Resumen corporativo**: tabla de 7 conceptos (plataforma, conectividad, segmentación, licenciamiento,
+  implementación, riesgos declarados y alcance de esta demo), sin precios ni datos del cliente.
+- Sin cambios en el mapa ni en los escenarios: 3 zonas, 10 nodos, 9 enlaces, 3 vigencias de 7 líneas,
+  2 riesgos y 2 planes.
+
+### Técnico
+
+- `datos/proyecto.json` incorpora `alcanceEnterprise` y `resumenCorporativo`; si se retiran, las secciones
+  dejan de publicarse.
+- Verificación: **32/32** comprobaciones (incluye ambas tablas visibles con sus filas).
+
 ## 3.0 — 2026-12-11
 
 Versión con los **escenarios del BOM**: cada vigencia del documento v3, con todas sus alternativas de compra.

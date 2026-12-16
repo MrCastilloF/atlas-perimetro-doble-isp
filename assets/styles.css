@@ -974,6 +974,28 @@ h3 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: 
   .escenarios { padding: 14px; }
   .escenario-btn { padding: 8px 13px; font-size: 12.5px; }
 }
+
+/* ---------------------------------------------------------------- bloques adicionales del BOM */
+
+.bloque { margin-top: 40px; }
+.bloque h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--txt);
+}
+.bloque-lead { margin: 0 0 16px; color: var(--txt-suave); font-size: 1rem; max-width: 72ch; }
+.bloque-nota { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.tabla .c-centro { text-align: center; }
+.tabla thead .c-centro { text-align: center; }
+.tabla .si { color: var(--acento); font-weight: 650; }
+.tabla .no { color: var(--muted); }
+.tabla-alcance tbody tr.destacada td { background: rgba(217, 97, 44, 0.09); }
+.tabla-resumen td.bloque-concepto { font-weight: 650; color: var(--txt); width: 190px; }
+@media (max-width: 640px) {
+  .bloque h3 { font-size: 1.15rem; }
+  .tabla-resumen td.bloque-concepto { width: auto; }
+}
 /* Capa de tema del proyecto: pegar al final de assets/styles.css después de regenerar. */
 
 /* =============================================================================
